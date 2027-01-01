@@ -3,18 +3,13 @@
 $footerLinks = $this->configuration->getFooterLinks();
 ?>
 <div class="footer-links">
-    <container>
-        <row>
-            <columns>
-                <menu style="width: auto">
-                    <?php foreach ($footerLinks as $link) { ?>
-                        <item href="<?= $link['href'] ?>">
-                            <?= $link['label'] ?>
-                        </item>
-                    <?php } ?>
-                </menu>
-            </columns>
-        </row>
-    </container>
+    <row>
+        <columns>
+            <p>
+                <?php foreach ($footerLinks as $link) { ?>
+                    <a href="<?= $link['href'] ?? $link['url'] ?? ''; ?>"><?= $link['label']; ?></a>
+                <?php } ?>
+            </p>
+        </columns>
+    </row>
 </div>
-

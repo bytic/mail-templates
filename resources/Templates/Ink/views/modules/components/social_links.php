@@ -6,29 +6,23 @@ use Nip\Utility\Social\SocialNetworks;
 
 /** @var Configuration $configuration */
 $configuration = $this->configuration;
-$socialLinks = $this->configuration->getSocialLinks();
+$socialLinks = $configuration->getSocialLinks();
 ?>
 <div class="social-links">
     <row>
-        <columns>
-            <?php if ($configuration->hasLogo()) : ?>
-            <a href="<?= $configuration->getBrandUrl(); ?>">
-                <img src="<?= $configuration->getLogoPath() ?>" class="logo">
-            </a>
-            <?php endif; ?>
-        </columns>
         <columns class="networks">
-            <p class="text-right">
-                <?php foreach ($socialLinks as $socialNetwork => $socialSettings) { ?>
+            <p>
+                <?php foreach ($socialLinks as $socialSettings) { ?>
                     <?php
                     $data = is_array($socialSettings) ? $socialSettings : ['url' => $socialSettings];
-                    $url = $data['url'];
-                    $network = $data['network'] ?? SocialNetworks::fromUrl($url);
+                    $url = (string) ($data['url'] ?? '');
+                    if ($url === '') {
+                        continue;
+                    }
+                    $network = (string) ($data['network'] ?? SocialNetworks::fromUrl($url));
                     $src = $data['src'] ?? null;
                     ?>
-                    <a href="<?= $url ?>" target="_blank">
-                        <?= SocialIcons::network($network, $src); ?>
-                    </a>
+                    <a href="<?= $url ?>" target="_blank"><?= $src ? SocialIcons::network($network, $src) : SocialIcons::label($network, $url); ?></a>
                 <?php } ?>
             </p>
         </columns>

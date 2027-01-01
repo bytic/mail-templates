@@ -35,6 +35,19 @@ class SocialIcons
         return self::generateImgTag($src ?: self::YOUTUBE_SVG);
     }
 
+    /**
+     * The name of a network, for a link without an icon. Gmail and Outlook do not show the SVG icons of this class.
+     */
+    public static function label(string $socialNetwork, string $url = ''): string
+    {
+        $names = ['linkedin' => 'LinkedIn', 'tiktok' => 'TikTok', 'twitter' => 'X', 'youtube' => 'YouTube'];
+        $name = $names[$socialNetwork] ?? ucfirst($socialNetwork);
+        if ($name === '') {
+            $name = (string) preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST));
+        }
+        return htmlspecialchars($name ?: $url, ENT_QUOTES, 'UTF-8', false);
+    }
+
     public static function network(string $socialNetwork, $src = null)
     {
         return call_user_func(self::class . '::' . $socialNetwork, $src);

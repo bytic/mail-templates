@@ -35,6 +35,16 @@ trait HasStyles
         return $this;
     }
 
+    /**
+     * Values of CSS variables that win over those in the stylesheets, such as ['--color-primary' => '#0a7'].
+     *
+     * @return array<string, string>
+     */
+    protected function styleVariables(): array
+    {
+        return [];
+    }
+
     protected function generateStyles()
     {
         $styles = $this->getStyles();
@@ -42,6 +52,9 @@ trait HasStyles
         foreach ($styles as $style) {
             $css .= file_get_contents($style);
 //            $content = str_replace($style['selector'], $style['style'], $content);
+        }
+        foreach ($this->styleVariables() as $name => $value) {
+            $css .= "\n:root { $name: $value; }";
         }
         return $this->resolveVariables($css);
     }

@@ -7,11 +7,11 @@ $configuration = $this->configuration;
 ?>
 <div class="footer">
     <container>
+        <div class="footer-line">&nbsp;</div>
         <?php if ($configuration->hasSocialLinks()) : ?>
             <?= $this->load('Emails::/modules/components/social_links'); ?>
         <?php endif; ?>
 
-        <spacer size="16"></spacer>
         <row>
             <columns>
                 <h5 class="brand-name">

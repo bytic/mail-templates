@@ -5,16 +5,21 @@ return [
     'template' => \Bytic\MailTemplates\Resources\Templates\Ink\InkTemplate::class,
     'settings' => [
         'style' => [
-            'body' => [
-                'style' => [
-                    'background-color' => '#f6f7f7',
-                ]
+            // Empty values keep the colors of the layout. `primary` is the color of the buttons.
+            'colors' => [
+                'primary' => null,
+                'primary-text' => null,
+                'link' => null,
             ],
+            // Colors for the dark mode of the reader. `false` turns it off.
+            'dark' => [],
         ],
         'logo' => [
             'url' => null,
             'path' => null,
             'link' => null,
+            // Shown in dark mode. Without it, the logo stands on a white plate there.
+            'dark' => null,
         ],
         'social' => [
             'facebook' => [

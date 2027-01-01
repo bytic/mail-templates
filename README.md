@@ -27,13 +27,40 @@ return [
         'brand' => ['name' => 'Shop', 'url' => 'https://shop.example.com'],
         'logo' => 'https://shop.example.com/logo.png',
         'social' => ['facebook' => ['url' => 'https://facebook.com/shop']],
+        'style' => ['colors' => ['primary' => '#0a7d5a', 'link' => '#0a7d5a']],
     ],
 ];
 ```
 
+- **Colors**: `primary` and `primary-text` for the buttons, `link`, `text`, `muted`, `border` and `surface` in
+  `style.colors`.
+- **Dark mode**: the e-mails follow the setting of the reader, where the mail client allows it. `style.dark` holds other
+  colors for it (also `page`), and `'dark' => false` turns it off. Turn it off if your texts have colors of their own.
+- **Logo in dark mode**: `'logo' => ['main' => '…/logo.png', 'dark' => '…/logo-white.png']`. With one logo only, it
+  stands on a white plate.
+- **Social links** are names, because Gmail and Outlook do not show SVG icons. For an icon, give the address of a PNG:
+  `'facebook' => ['url' => '…', 'src' => '…/facebook.png']`.
+
+## The text
+
+Plain HTML is enough. These have a look of their own:
+
+```html
+<h1>Your order is on its way</h1>
+<p>Hello Ana,</p>
+<table class="details">
+    <tr><td>Order</td><td>1042</td></tr>
+    <tr><td>Total</td><td>120 RON</td></tr>
+</table>
+<p><a class="button" href="https://shop.example.com/orders/1042">See the order</a></p>
+```
+
+The tags of [Inky](https://get.foundation/emails/docs/inky.html) work too: `<button href="…">` makes a button that also
+keeps its shape in Outlook for Windows, and `<callout class="success">` a colored box.
+
 ## A layout of your own
 
-Write a class that extends `InkTemplate`, or `ViewTemplate` for views of your own, and name it in the configuration:
+Write a class that extends `InkTemplate`, with a folder `views` next to it for the views that you change, or `ViewTemplate` for views of your own, and name it in the configuration:
 
 ```php
 'template' => App\Mail\ShopTemplate::class,
