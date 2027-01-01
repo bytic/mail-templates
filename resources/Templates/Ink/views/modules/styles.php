@@ -31,6 +31,10 @@ $colors = array_merge(
             padding-right: 20px !important;
         }
 
+<?php for ($size = 1; $size < 12; ++$size) : ?>
+        table.container th.small-<?= $size; ?>, table.container td.small-<?= $size; ?> { width: <?= round($size / 12 * 100, 4); ?>% !important; }
+<?php endfor; ?>
+
         table.container .columns .columns {
             padding-left: 0 !important;
             padding-right: 0 !important;

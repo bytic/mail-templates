@@ -36,6 +36,14 @@ class SocialIcons
     }
 
     /**
+     * An icon of the application, for any network.
+     */
+    public static function icon(string $src, string $alt = ''): AbstractTag
+    {
+        return self::generateImgTag($src)->setAttribute('alt', $alt);
+    }
+
+    /**
      * The name of a network, for a link without an icon. Gmail and Outlook do not show the SVG icons of this class.
      */
     public static function label(string $socialNetwork, string $url = ''): string

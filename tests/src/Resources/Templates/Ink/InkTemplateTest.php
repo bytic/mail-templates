@@ -52,9 +52,13 @@ class InkTemplateTest extends \Bytic\MailTemplates\Tests\Resources\Templates\Abs
             'facebook' => ['url' => null, 'src' => null],
             ['url' => 'https://www.youtube.com/a'],
             ['url' => 'https://www.instagram.com/a', 'src' => 'https://a.test/instagram.png'],
+            ['url' => 'https://www.linkedin.com/a', 'src' => 'https://a.test/linkedin.png'],
+            ['url' => 'https://social.test/a', 'network' => 'custom', 'src' => 'https://a.test/custom.png'],
         ]]);
 
         self::assertStringContainsString('>YouTube</a>', $html);
+        self::assertMatchesRegularExpression('#<img[^>]*src="https://a.test/linkedin.png"[^>]*alt="LinkedIn"#', $html);
+        self::assertStringContainsString('src="https://a.test/custom.png"', $html);
         self::assertStringContainsString('src="https://a.test/instagram.png"', $html);
         self::assertStringNotContainsString('data:image', $html);
         self::assertStringNotContainsString('Facebook', $html);
@@ -70,6 +74,11 @@ class InkTemplateTest extends \Bytic\MailTemplates\Tests\Resources\Templates\Abs
         self::assertStringContainsString('Footer of the shop', $html);
         self::assertStringNotContainsString('class="footer"', $html);
         self::assertMatchesRegularExpression('/<a class="button"[^>]*border-radius/', $html);
+    }
+
+    public function test_column_sizes_on_a_phone(): void
+    {
+        self::assertStringContainsString('th.small-6, table.container td.small-6 { width: 50% !important; }', $this->html());
     }
 
     private function html(array $settings = [], ?InkTemplate $template = null): string

@@ -20,9 +20,10 @@ $socialLinks = $configuration->getSocialLinks();
                         continue;
                     }
                     $network = (string) ($data['network'] ?? SocialNetworks::fromUrl($url));
+                    $label = SocialIcons::label($network, $url);
                     $src = $data['src'] ?? null;
                     ?>
-                    <a href="<?= $url ?>" target="_blank"><?= $src ? SocialIcons::network($network, $src) : SocialIcons::label($network, $url); ?></a>
+                    <a href="<?= $url ?>" target="_blank"><?= $src ? SocialIcons::icon($src, $label) : $label; ?></a>
                 <?php } ?>
             </p>
         </columns>
