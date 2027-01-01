@@ -2,33 +2,30 @@
 
 use Bytic\MailTemplates\Configuration\Configuration;
 use Bytic\MailTemplates\Utility\SocialIcons;
-use Nip\Utility\Social\SocialNetworks;
 
 /** @var Configuration $configuration */
 $configuration = $this->configuration;
-$socialLinks = $this->configuration->getSocialLinks();
+$socialLinks = $configuration->getSocialLinks();
+$withIcons = 'name' !== $configuration->get('style.social.display');
+$iconsUrl = $configuration->get('style.social.icons_url');
 ?>
 <div class="social-links">
     <row>
-        <columns>
-            <?php if ($configuration->hasLogo()) : ?>
-            <a href="<?= $configuration->getBrandUrl(); ?>">
-                <img src="<?= $configuration->getLogoPath() ?>" class="logo">
-            </a>
-            <?php endif; ?>
-        </columns>
         <columns class="networks">
-            <p class="text-right">
-                <?php foreach ($socialLinks as $socialNetwork => $socialSettings) { ?>
+            <p>
+                <?php foreach ($socialLinks as $key => $socialSettings) { ?>
                     <?php
                     $data = is_array($socialSettings) ? $socialSettings : ['url' => $socialSettings];
-                    $url = $data['url'];
-                    $network = $data['network'] ?? SocialNetworks::fromUrl($url);
-                    $src = $data['src'] ?? null;
+                    $url = (string) ($data['url'] ?? '');
+                    if ($url === '') {
+                        continue;
+                    }
+                    $network = (string) ($data['network'] ?? SocialIcons::detect($url) ?? (is_string($key) ? $key : ''));
+                    $label = SocialIcons::label($network, $url);
+                    $ownIcon = $data['src'] ?? null;
+                    $src = $withIcons ? ($ownIcon ?: SocialIcons::url($network, $iconsUrl, 'dark' === $configuration->get('style.theme'))) : null;
                     ?>
-                    <a href="<?= $url ?>" target="_blank">
-                        <?= SocialIcons::network($network, $src); ?>
-                    </a>
+                    <a href="<?= $url ?>" target="_blank" class="<?= $src && !$ownIcon ? 'social-icon' : ''; ?>"><?= $src ? SocialIcons::icon($src, $label) : $label; ?></a>
                 <?php } ?>
             </p>
         </columns>

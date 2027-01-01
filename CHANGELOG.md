@@ -1,6 +1,29 @@
 # Changelog
 
-## 2.1.0 - Unreleased
+## 2.2.0 - Unreleased
+
+### Changed
+
+- A new look for the e-mails: a white page, a large title, round buttons and a small grey footer. The icons of the social
+  networks are PNG files now, because Gmail and Outlook did not show the SVG ones.
+
+### Added
+
+- `<a class="button">` and `<table class="details">` in the text of an e-mail.
+- `style.colors` in the settings, for the colors of the application.
+- `style.social.display`: the links to social networks are icons (`icon`, the default) or names (`name`). New icons for
+  GitHub, LinkedIn, TikTok, WhatsApp and X.
+- `style.theme`: `auto` (the default, as the reader has it), `light` or `dark`, with `style.dark` for the dark colors and `logo.dark` for its logo.
+
+### Fixed
+
+- On a phone, columns are one below the other. The styles for small screens were missing from the e-mails.
+- The default styles in `style` of the layout had no effect.
+- A class of the application that extends `InkTemplate` failed, because it did not find the styles and the views.
+- The logo has the name of the application as its text, for readers who do not see images.
+- Links in the footer with the key `url`, as in `examples/config.php`, work like those with `href`.
+
+## 2.1.0 - 2027-01-01
 
 ### Added
 

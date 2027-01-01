@@ -22,8 +22,12 @@ trait HasSocialLinks
 
     public function hasSocialLinks(): bool
     {
-        $data = $this->getSocialLinks();
-        return count($data) > 0;
+        foreach ($this->getSocialLinks() as $link) {
+            if (!empty(is_array($link) ? ($link['url'] ?? null) : $link)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }
