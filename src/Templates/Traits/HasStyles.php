@@ -43,6 +43,24 @@ trait HasStyles
             $css .= file_get_contents($style);
 //            $content = str_replace($style['selector'], $style['style'], $content);
         }
+        return $this->resolveVariables($css);
+    }
+
+    /**
+     * Most e-mail programs do not know the variables of CSS, so their values are written instead.
+     */
+    private function resolveVariables(string $css): string
+    {
+        preg_match_all('/(--[\w-]+)\s*:\s*([^;}]+)/', $css, $found);
+        $values = array_map('trim', array_combine($found[1], $found[2]));
+        for ($i = 0; $i < 5 && str_contains($css, 'var('); ++$i) {
+            $css = preg_replace_callback(
+                '/var\(\s*(--[\w-]+)\s*\)/',
+                static fn (array $match): string => $values[$match[1]] ?? $match[0],
+                $css
+            );
+        }
+
         return $css;
     }
 

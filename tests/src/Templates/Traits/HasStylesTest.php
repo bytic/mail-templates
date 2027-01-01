@@ -12,6 +12,6 @@ class HasStylesTest extends TestCase
         $inkTemplate = new InkTemplate();
         $styles = $inkTemplate->getStyles();
         self::assertStringEndsWith(
-            '/resources/Templates/Ink/assets/foundation-emails.css', $styles[0]);
+            '/resources/Templates/Ink/assets/css/foundation-emails.css', $styles[0]);
     }
 }

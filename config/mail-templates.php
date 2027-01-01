@@ -1,6 +1,8 @@
 <?php
 
 return [
+    // The class that puts the text of an e-mail in the layout of the application. It extends InkTemplate or ViewTemplate.
+    'template' => \Bytic\MailTemplates\Resources\Templates\Ink\InkTemplate::class,
     'settings' => [
         'style' => [
             'body' => [

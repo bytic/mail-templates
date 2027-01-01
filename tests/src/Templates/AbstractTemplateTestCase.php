@@ -5,7 +5,7 @@ namespace Bytic\MailTemplates\Tests\Templates;
 use Bytic\MailTemplates\Resources\Templates\Ink\InkTemplate;
 use PHPUnit\Framework\TestCase;
 
-abstract class AbstractTemplateAbstractTest extends TestCase
+abstract class AbstractTemplateTestCase extends TestCase
 {
     protected $templateClass = InkTemplate::class;
 
@@ -19,7 +19,9 @@ abstract class AbstractTemplateAbstractTest extends TestCase
         $content = $template->render();
 
         $pathEmail = TEST_FIXTURE_PATH . '/emails/' . $fixture . '.html';
-        file_put_contents($pathEmail, $content);
+        if (getenv('UPDATE_FIXTURES')) {
+            file_put_contents($pathEmail, $content);
+        }
         self::assertSame(
             file_get_contents($pathEmail),
             $content

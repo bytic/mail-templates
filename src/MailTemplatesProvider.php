@@ -2,8 +2,6 @@
 
 namespace Bytic\MailTemplates;
 
-use ByTIC\NotifierBuilder\Console\Commands\EventsSend;
-use ByTIC\NotifierBuilder\Utility\PackageConfig;
 use ByTIC\PackageBase\BaseBootableServiceProvider;
 
 /**

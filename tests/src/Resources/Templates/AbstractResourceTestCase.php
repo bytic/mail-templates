@@ -3,9 +3,9 @@
 namespace Bytic\MailTemplates\Tests\Resources\Templates;
 
 use Bytic\MailTemplates\Resources\Templates\Ink\InkTemplate;
-use Bytic\MailTemplates\Tests\Templates\AbstractTemplateAbstractTest;
+use Bytic\MailTemplates\Tests\Templates\AbstractTemplateTestCase;
 
-abstract class AbstractTemplateTest extends AbstractTemplateAbstractTest
+abstract class AbstractResourceTestCase extends AbstractTemplateTestCase
 {
     protected $path = InkTemplate::TEMPLATE_NAME;
 
@@ -14,7 +14,7 @@ abstract class AbstractTemplateTest extends AbstractTemplateAbstractTest
         $this->test_render_template(
             [
                 'content' => '/content/boilerplate',
-                'name' => 'John',
+                'person' => 'John',
 
             ],
             '/' . $this->path . '/content_boilerplate',

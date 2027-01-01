@@ -2,16 +2,16 @@
 
 namespace Bytic\MailTemplates\Tests\Templates\Traits;
 
-use Bytic\MailTemplates\Tests\Templates\AbstractTemplateAbstractTest;
+use Bytic\MailTemplates\Tests\Templates\AbstractTemplateTestCase;
 
-class HasRendererTest extends AbstractTemplateAbstractTest
+class HasRendererTest extends AbstractTemplateTestCase
 {
     public function test_render_boilerplate()
     {
         $this->test_render_template(
             [
                 'content' => '/content/boilerplate',
-                'name' => 'John',
+                'person' => 'John',
 
             ],
             'content_boilerplate'
@@ -23,7 +23,7 @@ class HasRendererTest extends AbstractTemplateAbstractTest
         $this->test_render_template(
             [
                 'content' => 'TestContentBasic',
-                'name' => 'John'
+                'person' => 'John'
             ],
             'content_string');
     }

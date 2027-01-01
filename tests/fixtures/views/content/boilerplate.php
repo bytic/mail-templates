@@ -3,7 +3,7 @@
     <row>
         <columns>
             <p>
-                Hello <?= $this->name; ?>
+                Hello <?= $this->person; ?>
             </p>
         </columns>
     </row>
