@@ -16,7 +16,7 @@ $headerImage = $this->get('headerImage');
                 </a>
                 <?php elseif ($configuration->getBrandName()) : ?>
                 <h4 class="brand-name">
-                    <?= htmlspecialchars($configuration->getBrandName()); ?>
+                    <?= htmlspecialchars($configuration->getBrandName(), ENT_QUOTES, 'UTF-8', false); ?>
                 </h4>
                 <?php endif; ?>
             </columns>

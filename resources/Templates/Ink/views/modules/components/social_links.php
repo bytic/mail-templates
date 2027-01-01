@@ -11,9 +11,11 @@ $socialLinks = $this->configuration->getSocialLinks();
 <div class="social-links">
     <row>
         <columns>
+            <?php if ($configuration->hasLogo()) : ?>
             <a href="<?= $configuration->getBrandUrl(); ?>">
                 <img src="<?= $configuration->getLogoPath() ?>" class="logo">
             </a>
+            <?php endif; ?>
         </columns>
         <columns class="networks">
             <p class="text-right">

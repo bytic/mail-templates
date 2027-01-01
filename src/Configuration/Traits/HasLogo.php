@@ -24,6 +24,6 @@ trait HasLogo
 
     public function hasLogo($type = null): bool
     {
-        return $this->getLogoPath($type) !== null;
+        return (string) $this->getLogoPath($type) !== '';
     }
 }

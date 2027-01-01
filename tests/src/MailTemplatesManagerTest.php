@@ -61,6 +61,19 @@ class MailTemplatesManagerTest extends TestCase
         MailTemplatesManager::template();
     }
 
+    public function testNameInsteadOfAnEmptyLogo(): void
+    {
+        $this->configure([
+            'app' => ['name' => 'Acme <EU>'],
+            'mail-templates' => ['settings' => ['logo' => '', 'social' => ['facebook' => ['url' => 'https://facebook.com/acme']]]],
+        ]);
+        $html = MailTemplatesManager::template()->with('content', '<p>Hi</p>')->render();
+
+        self::assertSame(2, substr_count($html, 'Acme &lt;EU&gt;'));
+        self::assertStringNotContainsString('class="logo"', $html);
+        self::assertStringContainsString('https://facebook.com/acme', $html);
+    }
+
     private function configure(array $values): void
     {
         Container::getInstance()->set('config', new Config($values));

@@ -15,7 +15,7 @@ $configuration = $this->configuration;
         <row>
             <columns>
                 <h5 class="brand-name">
-                    <?= $configuration->getBrandName(); ?>
+                    <?= htmlspecialchars((string) $configuration->getBrandName(), ENT_QUOTES, 'UTF-8', false); ?>
                 </h5>
                 <div class="text-sm">
                     <?= $configuration->get('footer.copyright'); ?>
