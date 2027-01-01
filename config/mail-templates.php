@@ -11,6 +11,12 @@ return [
                 'primary-text' => null,
                 'link' => null,
             ],
+            'social' => [
+                // `icon` or `name`
+                'display' => 'icon',
+                // The folder with the icons, such as facebook.png. Empty for those of the package, from a CDN.
+                'icons_url' => null,
+            ],
             // Colors for the dark mode of the reader. `false` turns it off.
             'dark' => [],
         ],

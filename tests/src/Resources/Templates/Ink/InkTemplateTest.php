@@ -3,6 +3,7 @@
 namespace Bytic\MailTemplates\Tests\Resources\Templates\Ink;
 
 use Bytic\MailTemplates\Resources\Templates\Ink\InkTemplate;
+use Bytic\MailTemplates\Utility\SocialIcons;
 use Bytic\MailTemplates\Tests\Fixtures\templates\ShopTemplate;
 
 class InkTemplateTest extends \Bytic\MailTemplates\Tests\Resources\Templates\AbstractResourceTestCase
@@ -46,25 +47,57 @@ class InkTemplateTest extends \Bytic\MailTemplates\Tests\Resources\Templates\Abs
         self::assertStringNotContainsString('class="logo logo-plate"', $html);
     }
 
-    public function test_social_links(): void
+    public function test_social_icons(): void
     {
         $html = $this->html(['social' => [
             'facebook' => ['url' => null, 'src' => null],
             ['url' => 'https://www.youtube.com/a'],
-            ['url' => 'https://www.instagram.com/a', 'src' => 'https://a.test/instagram.png'],
-            ['url' => 'https://www.linkedin.com/a', 'src' => 'https://a.test/linkedin.png'],
-            ['url' => 'https://social.test/a', 'network' => 'custom', 'src' => 'https://a.test/custom.png'],
+            'https://x.com/a',
+            'linkedin' => ['url' => 'https://ro.linkedin.com/a'],
+            ['url' => 'https://www.instagram.com/a', 'src' => 'https://a.test/own.png'],
+            ['url' => 'https://social.test/a', 'network' => 'custom'],
         ]]);
 
-        self::assertStringContainsString('>YouTube</a>', $html);
-        self::assertMatchesRegularExpression('#<img[^>]*src="https://a.test/linkedin.png"[^>]*alt="LinkedIn"#', $html);
-        self::assertStringContainsString('src="https://a.test/custom.png"', $html);
-        self::assertStringContainsString('src="https://a.test/instagram.png"', $html);
+        self::assertMatchesRegularExpression('#src="https://cdn[^"]*/youtube.png"[^>]*alt="YouTube"#', $html);
+        self::assertStringContainsString('/x.png"', $html);
+        self::assertStringContainsString('/linkedin.png"', $html);
+        self::assertStringContainsString('src="https://a.test/own.png"', $html);
+        self::assertStringContainsString('>Custom</a>', $html);
         self::assertStringNotContainsString('data:image', $html);
-        self::assertStringNotContainsString('Facebook', $html);
+        self::assertStringNotContainsString('facebook', $html);
 
         $html = $this->html(['social' => ['facebook' => ['url' => null, 'src' => null]]]);
         self::assertStringNotContainsString('class="social-links"', $html);
+    }
+
+    public function test_social_names(): void
+    {
+        $html = $this->html([
+            'social' => ['https://www.youtube.com/a', ['url' => 'https://facebook.com/a', 'src' => 'https://a.test/f.png']],
+            'style' => ['social' => ['display' => 'name']],
+        ]);
+
+        self::assertStringContainsString('>YouTube</a>', $html);
+        self::assertStringContainsString('>Facebook</a>', $html);
+        self::assertStringNotContainsString('.png', $html);
+    }
+
+    public function test_social_icons_of_the_application(): void
+    {
+        $html = $this->html([
+            'social' => ['https://www.youtube.com/a'],
+            'style' => ['social' => ['icons_url' => 'https://a.test/icons/']],
+        ]);
+
+        self::assertStringContainsString('src="https://a.test/icons/youtube.png"', $html);
+    }
+
+    public function test_every_network_has_its_icon(): void
+    {
+        $networks = (new \ReflectionClassConstant(SocialIcons::class, 'LABELS'))->getValue();
+        foreach (array_keys($networks) as $network) {
+            self::assertFileExists(dirname(__DIR__, 5) . "/resources/Templates/Ink/assets/images/social/$network.png");
+        }
     }
 
     public function test_class_of_an_application_with_one_view(): void

@@ -4,13 +4,15 @@
 
 ### Changed
 
-- A new look for the e-mails: a white page, a large title, round buttons and a small grey footer. The links to social
-  networks are names now, unless they have an icon in `src`, because Gmail and Outlook did not show the SVG icons.
+- A new look for the e-mails: a white page, a large title, round buttons and a small grey footer. The icons of the social
+  networks are PNG files now, because Gmail and Outlook did not show the SVG ones.
 
 ### Added
 
 - `<a class="button">` and `<table class="details">` in the text of an e-mail.
 - `style.colors` in the settings, for the colors of the application.
+- `style.social.display`: the links to social networks are icons (`icon`, the default) or names (`name`). New icons for
+  GitHub, LinkedIn, TikTok, WhatsApp and X.
 - Dark mode, with `style.dark` for its colors or `false` to turn it off, and `logo.dark` for its logo.
 
 ### Fixed

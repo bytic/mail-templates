@@ -4,6 +4,7 @@ namespace Bytic\MailTemplates\Utility;
 
 use ByTIC\Html\Tags\AbstractTag;
 use ByTIC\Html\Tags\Tag;
+use Nip\Utility\Social\SocialNetworks;
 
 /**
  * @inspiration https://iconmonstr.com/
@@ -36,20 +37,58 @@ class SocialIcons
     }
 
     /**
-     * An icon of the application, for any network.
+     * Where the PNG icons are online. Mail clients such as Gmail and Outlook do not show an SVG, or an image in the HTML.
      */
+    public const ICONS_URL = 'https://cdn.jsdelivr.net/gh/bytic/mail-templates@2.2.0/resources/Templates/Ink/assets/images/social';
+
+    private const LABELS = [
+        'facebook' => 'Facebook',
+        'github' => 'GitHub',
+        'instagram' => 'Instagram',
+        'linkedin' => 'LinkedIn',
+        'tiktok' => 'TikTok',
+        'twitter' => 'Twitter',
+        'whatsapp' => 'WhatsApp',
+        'x' => 'X',
+        'youtube' => 'YouTube',
+    ];
+
+    private const HOSTS = [
+        'x.com' => 'x',
+        'tiktok.com' => 'tiktok',
+        'wa.me' => 'whatsapp',
+        'whatsapp.com' => 'whatsapp',
+        'youtu.be' => 'youtube',
+    ];
+
+    public static function detect(string $url): ?string
+    {
+        $host = (string) preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST));
+        return self::HOSTS[$host] ?? SocialNetworks::fromUrl($url);
+    }
+
+    /**
+     * The address of the PNG icon of a network, or null if the package has none.
+     */
+    public static function url(string $socialNetwork, ?string $baseUrl = null): ?string
+    {
+        if (!isset(self::LABELS[$socialNetwork])) {
+            return null;
+        }
+        return rtrim($baseUrl ?: self::ICONS_URL, '/') . '/' . $socialNetwork . '.png';
+    }
+
     public static function icon(string $src, string $alt = ''): AbstractTag
     {
         return self::generateImgTag($src)->setAttribute('alt', $alt);
     }
 
     /**
-     * The name of a network, for a link without an icon. Gmail and Outlook do not show the SVG icons of this class.
+     * The name of a network, for a link without an icon.
      */
     public static function label(string $socialNetwork, string $url = ''): string
     {
-        $names = ['linkedin' => 'LinkedIn', 'tiktok' => 'TikTok', 'twitter' => 'X', 'youtube' => 'YouTube'];
-        $name = $names[$socialNetwork] ?? ucfirst($socialNetwork);
+        $name = self::LABELS[$socialNetwork] ?? ucfirst($socialNetwork);
         if ($name === '') {
             $name = (string) preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST));
         }

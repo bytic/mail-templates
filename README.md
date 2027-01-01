@@ -38,8 +38,11 @@ return [
   colors for it (also `page`), and `'dark' => false` turns it off. Turn it off if your texts have colors of their own.
 - **Logo in dark mode**: `'logo' => ['main' => '…/logo.png', 'dark' => '…/logo-white.png']`. With one logo only, it
   stands on a white plate.
-- **Social links** are names, because Gmail and Outlook do not show SVG icons. For an icon, give the address of a PNG:
-  `'facebook' => ['url' => '…', 'src' => '…/facebook.png']`.
+- **Social links** are icons. `'social' => ['display' => 'name']` in `style` shows their names instead. The icons are PNG
+  files on the jsDelivr CDN, because Gmail and Outlook do not show SVG images. To serve them yourself, copy
+  `resources/Templates/Ink/assets/images/social` to a public folder and give its address in `style.social.icons_url`.
+  One link can have its own icon: `'facebook' => ['url' => '…', 'src' => '…/facebook.png']`. There are icons for
+  Facebook, GitHub, Instagram, LinkedIn, TikTok, Twitter, WhatsApp, X and YouTube; other networks show their name.
 
 ## The text
 

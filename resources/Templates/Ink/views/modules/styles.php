@@ -105,6 +105,10 @@ $colors = array_merge(
         }
 <?php endif; ?>
 
+        .social-icon img {
+            filter: invert(1) !important;
+        }
+
         .logo-light {
             display: none !important;
         }
