@@ -23,7 +23,7 @@ $iconsUrl = $configuration->get('style.social.icons_url');
                     $network = (string) ($data['network'] ?? SocialIcons::detect($url) ?? (is_string($key) ? $key : ''));
                     $label = SocialIcons::label($network, $url);
                     $ownIcon = $data['src'] ?? null;
-                    $src = $withIcons ? ($ownIcon ?: SocialIcons::url($network, $iconsUrl)) : null;
+                    $src = $withIcons ? ($ownIcon ?: SocialIcons::url($network, $iconsUrl, 'dark' === $configuration->get('style.theme'))) : null;
                     ?>
                     <a href="<?= $url ?>" target="_blank" class="<?= $src && !$ownIcon ? 'social-icon' : ''; ?>"><?= $src ? SocialIcons::icon($src, $label) : $label; ?></a>
                 <?php } ?>

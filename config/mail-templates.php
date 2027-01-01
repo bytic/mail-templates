@@ -17,7 +17,9 @@ return [
                 // The folder with the icons, such as facebook.png. Empty for those of the package, from a CDN.
                 'icons_url' => null,
             ],
-            // Colors for the dark mode of the reader. `false` turns it off.
+            // `auto` follows the setting of the reader. `light` and `dark` are the same for everybody.
+            'theme' => 'auto',
+            // Other colors for the dark theme: page, text, muted, border, surface, link, primary, primary-text
             'dark' => [],
         ],
         'logo' => [

@@ -8,6 +8,14 @@ $headerImage = $this->get('headerImage');
 $brandName = htmlspecialchars((string) $configuration->getBrandName(), ENT_QUOTES, 'UTF-8', false);
 $logoDark = $configuration->getLogoPath('dark');
 $hasLogoDark = $configuration->hasLogo('dark') && $logoDark !== $configuration->getLogoPath();
+$logo = $configuration->getLogoPath();
+$logoClass = $hasLogoDark ? 'logo-light' : 'logo-plate';
+if ($hasLogoDark && 'dark' === $configuration->get('style.theme')) {
+    // Everybody has the dark theme, so the other logo is not needed
+    $logo = $logoDark;
+    $logoClass = '';
+    $hasLogoDark = false;
+}
 ?>
 <div class="header">
     <container>
@@ -15,7 +23,7 @@ $hasLogoDark = $configuration->hasLogo('dark') && $logoDark !== $configuration->
             <columns>
                 <?php if ($configuration->hasLogo()) : ?>
                 <a href="<?= $configuration->getBrandUrl(); ?>">
-                    <img src="<?= $configuration->getLogoPath() ?>" alt="<?= $brandName; ?>" class="logo <?= $hasLogoDark ? 'logo-light' : 'logo-plate'; ?>">
+                    <img src="<?= $logo; ?>" alt="<?= $brandName; ?>" class="<?= trim('logo ' . $logoClass); ?>">
                     <?php if ($hasLogoDark) : ?>
                     <!--[if !mso]><!-->
                     <img src="<?= $logoDark; ?>" alt="<?= $brandName; ?>" class="logo logo-dark" style="display: none; max-height: 0;">

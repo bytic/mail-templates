@@ -6,7 +6,9 @@
  * @var \Bytic\MailTemplates\Configuration\Configuration $configuration
  */
 $configuration = $this->configuration;
-$dark = $configuration->get('style.dark', []);
+// Dark styles are for a reader in dark mode (auto), for everybody (dark) or for nobody (light)
+$theme = $configuration->get('style.theme');
+$theme = in_array($theme, ['light', 'dark'], true) ? $theme : 'auto';
 $colors = array_merge(
     [
         'page' => '#121315',
@@ -18,7 +20,7 @@ $colors = array_merge(
     ],
     // The primary color of the application is its own, the default one is too dark for a dark page
     $configuration->get('style.colors.primary') ? [] : ['primary' => '#ffffff', 'primary-text' => '#17191c'],
-    is_array($dark) ? $dark : []
+    array_filter((array) $configuration->get('style.dark', []))
 );
 ?>
 <style>
@@ -54,11 +56,14 @@ $colors = array_merge(
         }
     }
 </style>
-<?php if (false !== $dark) : ?>
-<meta name="color-scheme" content="light dark"/>
-<meta name="supported-color-schemes" content="light dark"/>
+<?php $schemes = ['auto' => 'light dark', 'light' => 'light only', 'dark' => 'dark'][$theme]; ?>
+<meta name="color-scheme" content="<?= $schemes; ?>"/>
+<meta name="supported-color-schemes" content="<?= $schemes; ?>"/>
+<?php if ('light' !== $theme) : ?>
 <style>
+<?php if ('auto' === $theme) : ?>
     @media (prefers-color-scheme: dark) {
+<?php endif; ?>
         body,
         .header, .header .container,
         .content, .content .container,
@@ -105,9 +110,11 @@ $colors = array_merge(
         }
 <?php endif; ?>
 
+<?php if ('auto' === $theme) : ?>
         .social-icon img {
             filter: invert(1) !important;
         }
+<?php endif; ?>
 
         .logo-light {
             display: none !important;
@@ -123,6 +130,8 @@ $colors = array_merge(
             border-radius: 8px !important;
             background: #ffffff !important;
         }
+<?php if ('auto' === $theme) : ?>
     }
+<?php endif; ?>
 </style>
 <?php endif; ?>

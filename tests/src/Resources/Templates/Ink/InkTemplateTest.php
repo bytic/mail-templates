@@ -25,14 +25,35 @@ class InkTemplateTest extends \Bytic\MailTemplates\Tests\Resources\Templates\Abs
         self::assertMatchesRegularExpression('/<body style="[^"]*background-color: #fafafa/', $html);
     }
 
-    public function test_dark_mode(): void
+    public function test_auto_theme(): void
     {
-        self::assertStringContainsString('prefers-color-scheme: dark', $this->html());
+        foreach ([[], ['style' => ['theme' => 'auto']], ['style' => ['theme' => 'other']]] as $settings) {
+            $html = $this->html($settings);
+            self::assertStringContainsString('prefers-color-scheme: dark', $html);
+            self::assertStringContainsString('content="light dark"', $html);
+        }
         self::assertStringContainsString('#010203', $this->html(['style' => ['dark' => ['page' => '#010203']]]));
+    }
 
-        $html = $this->html(['style' => ['dark' => false]]);
-        self::assertStringNotContainsString('color-scheme', $html);
+    public function test_light_theme(): void
+    {
+        $html = $this->html(['style' => ['theme' => 'light']]);
+
+        self::assertStringContainsString('content="light only"', $html);
+        self::assertStringNotContainsString('prefers-color-scheme', $html);
         self::assertStringContainsString('max-width: 596px', $html);
+    }
+
+    public function test_dark_theme(): void
+    {
+        $html = $this->html(['style' => ['theme' => 'dark'], 'social' => ['https://www.youtube.com/a']]);
+
+        self::assertStringContainsString('content="dark"', $html);
+        self::assertStringNotContainsString('prefers-color-scheme', $html);
+        // Inline, for mail clients that do not read the styles in the head
+        self::assertMatchesRegularExpression('/<body style="[^"]*background: #121315 !important/', $html);
+        self::assertMatchesRegularExpression('/<a class="button"[^>]*color: #17191c !important/', $html);
+        self::assertStringContainsString('/youtube-dark.png', $html);
     }
 
     public function test_logo_in_dark_mode(): void
@@ -45,6 +66,17 @@ class InkTemplateTest extends \Bytic\MailTemplates\Tests\Resources\Templates\Abs
         self::assertStringContainsString('class="logo logo-light"', $html);
         self::assertStringContainsString('https://a.test/white.png', $html);
         self::assertStringNotContainsString('class="logo logo-plate"', $html);
+    }
+
+    public function test_logo_in_the_dark_theme(): void
+    {
+        $html = $this->html([
+            'logo' => ['main' => 'https://a.test/logo.png', 'dark' => 'https://a.test/white.png'],
+            'style' => ['theme' => 'dark'],
+        ]);
+
+        self::assertStringContainsString('src="https://a.test/white.png"', $html);
+        self::assertStringNotContainsString('https://a.test/logo.png', $html);
     }
 
     public function test_social_icons(): void
@@ -97,6 +129,7 @@ class InkTemplateTest extends \Bytic\MailTemplates\Tests\Resources\Templates\Abs
         $networks = (new \ReflectionClassConstant(SocialIcons::class, 'LABELS'))->getValue();
         foreach (array_keys($networks) as $network) {
             self::assertFileExists(dirname(__DIR__, 5) . "/resources/Templates/Ink/assets/images/social/$network.png");
+            self::assertFileExists(dirname(__DIR__, 5) . "/resources/Templates/Ink/assets/images/social/$network-dark.png");
         }
     }
 

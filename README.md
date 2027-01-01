@@ -34,9 +34,11 @@ return [
 
 - **Colors**: `primary` and `primary-text` for the buttons, `link`, `text`, `muted`, `border` and `surface` in
   `style.colors`.
-- **Dark mode**: the e-mails follow the setting of the reader, where the mail client allows it. `style.dark` holds other
-  colors for it (also `page`), and `'dark' => false` turns it off. Turn it off if your texts have colors of their own.
-- **Logo in dark mode**: `'logo' => ['main' => '…/logo.png', 'dark' => '…/logo-white.png']`. With one logo only, it
+- **Theme**: `'theme' => 'auto'` in `style`, the default, is light or dark as the reader has it. `light` and `dark` are the
+  same for everybody. `style.dark` holds other colors for the dark theme (also `page`). Use `light` if your texts have
+  colors of their own. Gmail does not tell the e-mail which mode the reader has, and in dark mode it may change the colors
+  of any e-mail itself.
+- **Logo in the dark theme**: `'logo' => ['main' => '…/logo.png', 'dark' => '…/logo-white.png']`. With one logo only, it
   stands on a white plate.
 - **Social links** are icons. `'social' => ['display' => 'name']` in `style` shows their names instead. The icons are PNG
   files on the jsDelivr CDN, because Gmail and Outlook do not show SVG images. To serve them yourself, copy

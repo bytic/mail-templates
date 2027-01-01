@@ -13,7 +13,7 @@
 - `style.colors` in the settings, for the colors of the application.
 - `style.social.display`: the links to social networks are icons (`icon`, the default) or names (`name`). New icons for
   GitHub, LinkedIn, TikTok, WhatsApp and X.
-- Dark mode, with `style.dark` for its colors or `false` to turn it off, and `logo.dark` for its logo.
+- `style.theme`: `auto` (the default, as the reader has it), `light` or `dark`, with `style.dark` for the dark colors and `logo.dark` for its logo.
 
 ### Fixed
 

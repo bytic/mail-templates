@@ -70,12 +70,12 @@ class SocialIcons
     /**
      * The address of the PNG icon of a network, or null if the package has none.
      */
-    public static function url(string $socialNetwork, ?string $baseUrl = null): ?string
+    public static function url(string $socialNetwork, ?string $baseUrl = null, bool $dark = false): ?string
     {
         if (!isset(self::LABELS[$socialNetwork])) {
             return null;
         }
-        return rtrim($baseUrl ?: self::ICONS_URL, '/') . '/' . $socialNetwork . '.png';
+        return rtrim($baseUrl ?: self::ICONS_URL, '/') . '/' . $socialNetwork . ($dark ? '-dark' : '') . '.png';
     }
 
     public static function icon(string $src, string $alt = ''): AbstractTag
