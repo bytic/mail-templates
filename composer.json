@@ -2,7 +2,7 @@
   "name": "bytic/mail-templates",
   "type": "library",
   "description": "Mail Templates for bytic framework",
-  "homepage": "https://github.com/bytic/mail-template",
+  "homepage": "https://github.com/bytic/mail-templates",
   "license": "MIT",
   "authors": [
     {
@@ -23,14 +23,19 @@
     }
   },
   "require": {
+    "php": "^8.0",
+    "bytic/config": "^1.0|^2.0",
+    "bytic/html-helpers": "^1.0|^2.0",
     "bytic/mail": "^1.0|^2.0",
+    "bytic/package-base": "^1.0|^2.0",
+    "bytic/utility": "^1.0|^2.0",
     "bytic/view": "^1.0|^2.0",
-    "bytic/package-base": "^1.0",
-    "tijsverkoyen/css-to-inline-styles": "^2.2.2",
-    "lorenzo/pinky": "^1.0.5"
+    "lorenzo/pinky": "^1.0.5",
+    "tijsverkoyen/css-to-inline-styles": "^2.2.2"
   },
   "require-dev": {
-    "bytic/phpqatools": "^1.0"
+    "bytic/phpqatools": "^1.0",
+    "phpunit/phpunit": "^12.5|^13.0"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
@@ -43,5 +48,8 @@
       "ramsey/composer-repl": true,
       "bytic/phpqatools": true
     }
+  },
+  "scripts": {
+    "test": "phpunit"
   }
 }

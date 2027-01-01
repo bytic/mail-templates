@@ -10,9 +10,15 @@ $headerImage = $this->get('headerImage');
     <container>
         <row>
             <columns>
+                <?php if ($configuration->hasLogo()) : ?>
                 <a href="<?= $configuration->getBrandUrl(); ?>">
                     <img src="<?= $configuration->getLogoPath() ?>" class="logo">
                 </a>
+                <?php elseif ($configuration->getBrandName()) : ?>
+                <h4 class="brand-name">
+                    <?= htmlspecialchars($configuration->getBrandName(), ENT_QUOTES, 'UTF-8', false); ?>
+                </h4>
+                <?php endif; ?>
             </columns>
             <columns>
 
